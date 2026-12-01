@@ -1,0 +1,4 @@
+title: Django Template Syntax in Jekyll
+description: Guide and examples for handling Django Template Language (DTL) syntax conflicts in Jekyll and GitHub Pages.
+theme: minima
+markdown: kramdown
