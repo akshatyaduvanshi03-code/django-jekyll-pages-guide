@@ -4,7 +4,7 @@ layout: home
 
 # Handling Django Template Syntax Conflicts in Jekyll (GitHub Pages)
 
-> Reference implementation based on [prateekrajgautam's guide](https://gist.github.com/prateekrajgautam/8fa05d04008694a2935d488ade6982bb), built as a live Jekyll GitHub Pages site using `theme: minima` and Liquid `{{ "{% raw %}" }}` / `{{ "{% endraw %}" }}` escaping.
+> Reference implementation based on [prateekrajgautam's guide](https://gist.github.com/prateekrajgautam/8fa05d04008694a2935d488ade6982bb), built as a live Jekyll GitHub Pages site using `theme: minima` and Liquid `{% raw %}{% raw %}{% endraw %}` / `{% raw %}{% endraw {% endraw %}%}` escaping.
 
 ## 1. Understanding the Problem
 
@@ -125,39 +125,42 @@ When GitHub Pages builds the site, Jekyll processes Markdown files, layouts, inc
 
 Liquid provides two special tags to disable Liquid processing for a section of Markdown:
 
-* `{{ "{% raw %}" }}` – starts a section where Liquid processing is disabled.
-* `{{ "{% endraw %}" }}` – ends that section and resumes normal Liquid processing.
+* `{% raw %}{% raw %}{% endraw %}` – starts a section where Liquid processing is disabled.
+* `{% raw %}{% endraw {% endraw %}%}` – ends that section and resumes normal Liquid processing.
 
 ### Example: Django Template Inside Markdown
 
 Instead of writing:
 
+{% raw %}
 ````markdown
 ### Django Template Example
 
 ```html
-<h1>{{ "{{" }} title {{ "}}" }}</h1>
+<h1>{{ title }}</h1>
 
-{{ "{% if user.is_authenticated %}" }}
-    <p>Welcome, {{ "{{" }} user.username {{ "}}" }}</p>
-{{ "{% endif %}" }}
+{% if user.is_authenticated %}
+    <p>Welcome, {{ user.username }}</p>
+{% endif %}
 ```
 ````
+{% endraw %}
 
 Write:
 
+{% raw %}
 ````markdown
 ### Django Template Example
 
-{{ "{% raw %}" }}
+{% raw %}
 ```html
-<h1>{{ "{{" }} title {{ "}}" }}</h1>
+<h1>{{ title }}</h1>
 
-{{ "{% if user.is_authenticated %}" }}
-    <p>Welcome, {{ "{{" }} user.username {{ "}}" }}</p>
-{{ "{% endif %}" }}
+{% if user.is_authenticated %}
+    <p>Welcome, {{ user.username }}</p>
+{% endif %}
 ```
-{{ "{% endraw %}" }}
+{% endraw {% endraw %}%}
 ````
 
 Jekyll preserves the Django template syntax intact instead of interpreting it as Liquid instructions.
