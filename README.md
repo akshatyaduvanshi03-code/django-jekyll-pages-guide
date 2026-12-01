@@ -10,8 +10,8 @@ A Jekyll + GitHub Pages documentation site built from [Handling Django Template 
 
 - `_config.yml` — Jekyll site metadata and `minima` theme configuration
 - `index.md` — Complete guide on Liquid vs. Django Template Language (DTL) conflicts and how to escape them
-- `examples.md` — Rendered Django template examples (`extends`, `block`, `for`, `if`, `url`, and `{{ "{{" }} variable {{ "}}" }}`) safely escaped for Jekyll alongside Python code
+- `examples.md` — Rendered Django template examples (`extends`, `block`, `for`, `if`, `url`, and `{% raw %}{{ variable }}{% endraw %}`) safely escaped for Jekyll alongside Python code
 
 ## Why Escaping Is Needed
 
-Jekyll processes Markdown files through Liquid before rendering HTML. Any unescaped `{{ "{{" }} ... {{ "}}" }}` or `{{ "{%" }} ... {{ "%}" }}` blocks in Django template documentation will be evaluated as Liquid, causing build errors or missing output. Wrapping Django template blocks in `{{ "{% raw %}" }} ... {{ "{% endraw %}" }}` preserves them verbatim.
+Jekyll processes Markdown files through Liquid before rendering HTML. Any unescaped `{% raw %}{{ ... }}{% endraw %}` or `{% raw %}{% ... %}{% endraw %}` blocks in Django template documentation will be evaluated as Liquid, causing build errors or missing output. Wrapping Django template blocks in `{% raw %}{% raw %}{% endraw %} ... {% raw %}{% endraw {% endraw %}%}` preserves them verbatim.
