@@ -4,7 +4,7 @@ title: Django Examples
 permalink: /examples/
 ---
 
-This page demonstrates Django templates documented inside Jekyll Markdown using `{{ "{% raw %}" }} ... {{ "{% endraw %}" }}` so that GitHub Pages builds cleanly without Liquid syntax errors.
+This page demonstrates Django templates documented inside Jekyll Markdown using `{% raw %}{% raw %}{% endraw %} ... {% raw %}{% endraw {% endraw %}%}` so that GitHub Pages builds cleanly without Liquid syntax errors.
 
 ## 1. Base Layout (`base.html`)
 
@@ -62,7 +62,7 @@ Uses `{% raw %}{% extends %}{% endraw %}`, `{% raw %}{% for %}{% endraw %}`, `{%
 
 ## 3. Python View (`views.py`)
 
-Normal Python code does **not** require `{{ "{% raw %}" }}` escaping because it does not contain Liquid-like `{% raw %}{{ }}{% endraw %}` or `{% raw %}{% %}{% endraw %}` delimiters:
+Normal Python code does **not** require `{% raw %}{% raw %}{% endraw %}` escaping because it does not contain Liquid-like `{% raw %}{{ }}{% endraw %}` or `{% raw %}{% %}{% endraw %}` delimiters:
 
 ```python
 from django.shortcuts import render
