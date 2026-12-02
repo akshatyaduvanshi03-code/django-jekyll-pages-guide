@@ -1,6 +1,6 @@
 # Django Template Syntax Conflicts in Jekyll (GitHub Pages)
 
-**Student:** Akshat Aditya Singh · **SAP ID:** 590018789
+**Student:** AKSHAT ADITYA SINGH · **SAP ID:** 590018789
 
 A Jekyll + GitHub Pages documentation site built from [Handling Django Template Syntax Conflicts in Jekyll (GitHub Pages)](https://gist.github.com/prateekrajgautam/8fa05d04008694a2935d488ade6982bb).
 
